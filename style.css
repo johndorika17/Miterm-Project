@@ -1,0 +1,254 @@
+/* Core Styling Variables and Base Setup */
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    font-family: 'Segoe UI', -apple-system, BlinkMacSystemFont, Roboto, sans-serif;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    color: #333333;
+    line-height: 1.6;
+    background-color: #ffffff;
+}
+
+/* 1. Fixed Layout Header / Navbar */
+.navbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background-color: #ffffff;
+    padding: 18px 8%;
+    position: fixed;
+    width: 100%;
+    top: 0;
+    left: 0;
+    box-shadow: 0 2px 15px Pink(0, 0, 0, 0.06);
+    z-index: 1000;
+}
+
+.navbar .logo {
+    font-size: 24px;
+    font-weight: 800;
+    color: #4a0e2e; /* Deep Berry/Wine Brand Color */
+    letter-spacing: -0.5px;
+}
+
+.nav-links a {
+    text-decoration: none;
+    color: #64748b;
+    margin-left: 30px;
+    font-weight: 600;
+    transition: color 0.2s ease-in-out;
+}
+
+.nav-links a:hover {
+    color: #e91e63; /* Vibrant Pink accent color on hover */
+}
+
+/* 2. Professional Hero Section with Image Background */
+.hero-section {
+    background-image: url("Office.jpg"); 
+    background-color: rgba(74, 14, 53, 0.843); /* Slight contrast adjustment to the overlay */
+    background-blend-mode: overlay; 
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    color: #cbd5e1;
+    height: 85vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    padding: 0 24px;
+    margin-top: 65px;
+}
+
+/* Added to prevent text running too wide on large screens */
+.hero-content {
+    max-width: 800px;
+    width: 100%;
+}
+
+.hero-section h1 {
+    font-size: 44px;
+    margin-bottom: 20px;
+    font-weight: 800;
+    line-height: 1.2;
+}
+
+.hero-section p {
+    font-size: 19px;
+    color: #fce4ec; 
+    max-width: 650px;
+    margin: 0 auto 35px auto; /* Centers the limited width paragraph */
+    font-weight: 400;
+}
+
+/* Reusable Button Formatting */
+.btn {
+    display: inline-block;
+    background-color: #c2185b; 
+    color: #ffffff;
+    padding: 14px 32px;
+    text-decoration: none;
+    border: none;
+    border-radius: 6px;
+    font-weight: 600;
+    cursor: pointer;
+    box-shadow: 0 4px 6px -1px rgba(233, 30, 90, 0.2);
+    transition: all 0.2s ease;
+}
+
+.btn:hover {
+    background-color: #c2185b;
+    transform: translateY(-1px);
+}
+
+/* 3. Section Structures */
+.content-section {
+    padding: 100px 8%;
+    text-align: center;
+}
+
+.content-section h2 {
+    font-size: 34px;
+    color: #880e4f;
+    margin-bottom: 100px;
+    font-weight: 800;
+}
+
+.section-desc {
+    color: #c2185b;
+    max-width: 750px;
+    margin: 0 auto 50px auto;
+    font-size: 17px;
+}
+
+.gray-bg {
+    background-color: #fce4ec; 
+}
+
+/* 4. Responsive Layout Service Cards Grid */
+.grid-container {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 30px;
+}
+
+.card {
+    background: #ffffff;
+    border-radius: 8px;
+    width: 340px;
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.03);
+    border: 1px solid #f8bbd0;
+    transition: transform 0.3s ease;
+    display: flex; /* Flex container to allow uniform heights */
+}
+
+.card:hover {
+    transform: translateY(-5px);
+}
+
+/* Forces content layout structures to align across cards smoothly */
+.card-inner {
+    padding: 40px 30px;
+    text-align: left;
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+    width: 100%;
+}
+
+.card .icon {
+    font-size: 36px;
+    margin-bottom: 20px;
+}
+
+.card h3 {
+    font-size: 21px;
+    margin-bottom: 12px;
+    color: #4a0e2e;
+}
+
+.card p {
+    color: #64748b;
+    font-size: 15px;
+    flex-grow: 1; /* Pushes the height uniformly regardless of text length */
+}
+
+/* 5. Enterprise Contact Form Layout */
+.contact-form {
+    max-width: 550px; /* Constrained form wrapper layout */
+    margin: 0 auto;
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+}
+
+.contact-form input,
+.contact-form textarea {
+    width: 100%;
+    padding: 14px;
+    border: 1px solid #f8bbd0;
+    border-radius: 6px;
+    font-size: 15px;
+    background-color: #ffffff;
+    color: #4a0e2e;
+}
+
+.contact-form input:focus,
+.contact-form textarea:focus {
+    outline: none;
+    border-color: #e91e63;
+    box-shadow: 0 0 0 3px rgba(233, 30, 99, 0.15);
+}
+
+/* 6. Footer Layout block */
+.site-footer {
+    background-color: #4a0e2e;
+    color: #ffffff; /* Changed base text to white for clarity */
+    text-align: center;
+    padding: 40px 20px;
+    font-size: 14px;
+    border-top: 1px solid #880e4f;
+}
+
+.site-footer strong {
+    color: #fcc4dc;
+}
+
+/* Increased accessibility contrast for your secondary compliance message text */
+.footer-subtext {
+    color: #cbd5e1; 
+    margin-top: 5px;
+    font-size: 13px;
+}
+
+/* 7. Screen Responsive Adjustments */
+@media (max-width: 768px) {
+    .navbar {
+        flex-direction: column;
+        padding: 15px;
+    }
+    .nav-links {
+        margin-top: 15px;
+    }
+    .nav-links a {
+        margin: 0 12px;
+    }
+    .hero-section h1 {
+        font-size: 32px;
+    }
+    .content-section {
+        padding: 70px 4%;
+    }
+    .card {
+        width: 100%; /* Responsive card expansion on mobile screens */
+    }
+}
